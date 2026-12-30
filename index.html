@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#101619" />
+  <title>PUG APOCALYPSE: LAST BARK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="scene"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">🐾</div><div><div class="eyebrow">EARTH DEFENSE COMMAND <i>•</i> SECTOR 07</div><h1>PUG APOCALYPSE <span>/ LAST BARK</span></h1></div></div>
+      <div class="top-status"><span class="signal"><b></b> LIVE UPLINK</span><span class="day">DAY <strong>014</strong></span><select id="mode-select" aria-label="Game mode"><option value="campaign">CAMPAIGN</option><option value="endless">ENDLESS</option><option value="boss">BOSS RUSH</option></select><button id="pause-btn" class="icon-btn" aria-label="Pause">Ⅱ</button></div>
+    </header>
+    <main class="game-ui">
+      <section class="left-rail">
+        <div class="mission-card glass">
+          <div class="card-label"><span class="label-dot"></span> ACTIVE OPERATION</div>
+          <div class="mission-title">LAST BARK</div><div class="mission-sub">THE OLD CITY · EAST PERIMETER</div>
+          <div class="objective"><span class="objective-icon">⌖</span><span>Hold the line. Protect the kennel.</span></div>
+          <div class="mission-divider"></div>
+          <div class="stat-row"><span>BASE INTEGRITY</span><strong id="base-text">100%</strong></div>
+          <div class="health-track"><i id="base-health"></i></div>
+          <div class="stat-row wave-row"><span>THREAT LEVEL</span><strong id="threat-text">LOW</strong></div>
+          <div class="wave-progress"><i id="wave-progress"></i></div>
+        </div>
+        <div class="intel-card glass"><div class="card-label">FIELD INTEL <span class="intel-live">● LIVE</span></div><div id="feed" class="feed"><p><b>06:14</b> Perimeter sensors online.</p><p><b>06:15</b> Pug squad standing by.</p><p><b>06:16</b> Unknown signatures inbound.</p></div></div>
+        <div class="controls-hint"><span>COMMAND TIP</span><p>Select a unit, then deploy it on a <i>green pad</i>. Defend the kennel at all costs.</p></div>
+      </section>
+      <section class="right-rail">
+        <div class="wave-card glass"><div class="wave-number"><small>WAVE</small><strong id="wave-number">01</strong><span id="wave-tag">/ 25</span></div><div class="wave-info"><div class="wave-state"><span class="pulse-dot"></span><span id="wave-state">PREPARATION</span></div><div id="countdown">INBOUND IN <b>20</b>s</div><div class="enemy-count"><span>HOSTILES</span><b id="enemy-count">0</b><span class="count-line"></span></div></div></div>
+        <button id="start-wave" class="start-wave"><span class="play-tri">▶</span><span><b id="wave-button-text">DEPLOY NEXT WAVE</b><small>START EARLY · BONUS SCRAP</small></span><span class="button-arrow">↗</span></button>
+        <div class="threat-card glass"><div class="card-label">INCOMING THREATS <span class="scan">⌁</span></div><div class="threat-list" id="threat-list"><span class="threat-chip"><i class="threat-icon grunt">◉</i> GRUNT</span><span class="threat-chip"><i class="threat-icon crawler">⌁</i> CRAWLER</span></div></div>
+      </section>
+      <div class="bottom-ui">
+        <div class="economy glass"><div class="scrap-icon">✦</div><div><small>FIELD SCRAP</small><strong id="cash">450</strong></div><span class="eco-divider"></span><div class="income"><small>WAVE BONUS</small><b>+<span id="bonus">65</span></b></div></div>
+        <div class="tower-dock glass"><div class="dock-heading"><div><small>DEFENSE ROSTER</small><span>Choose your line of defense</span></div><div class="roster-count">UNITS <b id="unit-count">0</b><i>/ 12</i></div></div><div class="tower-cards" id="tower-cards"></div></div>
+      </div>
+      <div id="selection-panel" class="selection-panel glass hidden"></div>
+      <div id="toast" class="toast"></div>
+      <div id="end-screen" class="end-screen hidden"><div class="end-card glass"><div class="end-emblem">🐾</div><div class="eyebrow">EARTH DEFENSE COMMAND</div><h2 id="end-title">VICTORY</h2><p id="end-copy">The kennel holds. Earth still has a heartbeat.</p><button id="restart-btn" class="primary-btn">DEPLOY AGAIN ↗</button></div></div>
+      <div id="pause-screen" class="end-screen hidden"><div class="end-card glass"><div class="eyebrow">TACTICAL PAUSE</div><h2>HOLD POSITION</h2><p>Take a breath, commander. The pugs have got this.</p><button id="resume-btn" class="primary-btn">RESUME DEFENSE ▶</button></div></div>
+    </main>
+    <div class="bottom-caption"><span>◈</span> THE FATE OF EARTH RESTS ON FOUR LITTLE PAWS <span>◈</span></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
